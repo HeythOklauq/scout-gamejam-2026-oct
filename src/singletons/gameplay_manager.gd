@@ -10,6 +10,8 @@ signal combo_changed(value :int)
 signal woodchip_changed(modifier :int);
 signal money_changed(modifier :int);
 
+var _loaded := false;
+
 enum CURRENCIES {
 	MONEY,
 	WOODCHIP
@@ -250,13 +252,14 @@ func reset_data() -> void:
 	call_deferred("save_data")
 
 func load_data() -> void:
-	if FileAccess.file_exists(data_file_path):
+	if FileAccess.file_exists(data_file_path) and not _loaded:
 		var file = FileAccess.open(data_file_path, FileAccess.READ)
 		var file_content = file.get_as_text()
 		file.close()
 		
 		var file_parsed = JSON.parse_string(file_content)
 		load_gameplay_data(file_parsed)
+		_loaded = true
 
 func save_data() -> void:
 	var file = FileAccess.open(data_file_path, FileAccess.WRITE_READ)

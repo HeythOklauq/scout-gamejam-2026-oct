@@ -4,7 +4,6 @@ class_name PlayerNode
 @onready var camera_anchor :Node3D = $CameraAnchor
 @onready var camera: Camera3D = $GameCanvas/SubViewportContainer/SubViewport/PlayerCamera
 @onready var forward_marker_3d: Marker3D = $GameCanvas/SubViewportContainer/SubViewport/PlayerCamera/ForwardMarker3D
-@onready var ui_controller: UIController = $GameCanvas/SubViewportContainer/SubViewport/PlayerCamera/UIController
 
 func _init() -> void:
 	GameplayManager.player_node = self
@@ -55,11 +54,7 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Interact") and active_interactable_node != null:
 		active_interactable_node = active_interactable_node as InteractableBodyComponent;
-		
-		if active_interactable_node is ShopComponent:
-			ui_controller.show_shop(active_interactable_node.product_types)
-		else:
-			active_interactable_node.interact()
+		active_interactable_node.interact()
 
 var active_interactable_node
 

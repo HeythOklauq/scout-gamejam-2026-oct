@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhu31uy0mdpfw"]
 
 [ext_resource type="Script" uid="uid://c5fr08ynkuo2f" path="res://src/core/main_game_node.gd" id="1_n21lx"]
-[ext_resource type="PackedScene" uid="uid://bushhfwb0kykk" path="res://src/ui/hud/hud_control.tscn" id="2_xxxq2"]
+[ext_resource type="PackedScene" uid="uid://bkt4knbl6fii5" path="res://src/ui/hud/hud_layer.tscn" id="2_7i2fl"]
 [ext_resource type="PackedScene" uid="uid://bnsmcdxyrgku7" path="res://src/ui/pause_menu/pause_screen.tscn" id="3_xxxq2"]
 [ext_resource type="PackedScene" uid="uid://xf4wgw3duo27" path="res://src/ui/transition_screen/transition_screen.tscn" id="4_7i2fl"]
 
@@ -21,26 +21,28 @@ unique_name_in_owner = true
 [node name="EffectRoot" type="Node3D" parent="World" unique_id=500611601]
 unique_name_in_owner = true
 
-[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1274025958]
-process_mode = 1
-
-[node name="HUDControl" parent="HudLayer" unique_id=1211318264 instance=ExtResource("2_xxxq2")]
+[node name="HUDLayer" parent="." unique_id=593289663 instance=ExtResource("2_7i2fl")]
 unique_name_in_owner = true
 visible = false
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=156443185]
 process_mode = 2
+layer = 20
 
 [node name="PauseScreen" parent="PauseLayer" unique_id=736869025 instance=ExtResource("3_xxxq2")]
 unique_name_in_owner = true
 visible = false
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1473830371]
-process_mode = 2
+process_mode = 3
+layer = 100
 
 [node name="TransitionNode" parent="TransitionLayer" unique_id=448056894 instance=ExtResource("4_7i2fl")]
 unique_name_in_owner = true
-visible = false
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=754873146]
 process_mode = 3
+layer = 1000
+
+[connection signal="go_to_main_menu" from="PauseLayer/PauseScreen" to="." method="_on_pause_screen_go_to_main_menu"]
+[connection signal="resume_game" from="PauseLayer/PauseScreen" to="." method="_on_pause_screen_resume_game"]

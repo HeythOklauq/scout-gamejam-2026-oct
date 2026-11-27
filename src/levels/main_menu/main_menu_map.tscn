@@ -24,6 +24,8 @@
 [ext_resource type="Environment" uid="uid://c4jiuhl5im7nu" path="res://src/resources/world_environment.tres" id="22_ktalu"]
 [ext_resource type="PackedScene" uid="uid://db2tmdjldrvkn" path="res://src/ui/custom_button.tscn" id="23_u35jn"]
 [ext_resource type="PackedScene" uid="uid://b2gdmadvpjpbi" path="res://src/ui/pause_menu/credit_screen.tscn" id="24_5uprm"]
+[ext_resource type="PackedScene" uid="uid://bnfccenms3w1l" path="res://src/ui/menu_container.tscn" id="24_37wcx"]
+[ext_resource type="PackedScene" uid="uid://c0pb4u2dewqa" path="res://src/ui/pause_menu/option_control.tscn" id="25_qhwio"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iuepn"]
 albedo_texture = ExtResource("2_fxbpd")
@@ -643,7 +645,37 @@ current = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1360869605]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=360626710]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1323195582]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VersionLabel" type="Label" parent="CanvasLayer/Control" unique_id=1262056730]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -33.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "55.554"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MainMenuContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=360626710]
+unique_name_in_owner = true
 anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 0.5
@@ -657,46 +689,57 @@ grow_horizontal = 0
 grow_vertical = 2
 alignment = 1
 
-[node name="ButtonContainer" type="Control" parent="CanvasLayer/VBoxContainer" unique_id=995064879]
+[node name="ButtonContainer" type="Control" parent="CanvasLayer/MainMenuContainer" unique_id=995064879]
 custom_minimum_size = Vector2(0, 24.09)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PlayButton" parent="CanvasLayer/VBoxContainer/ButtonContainer" unique_id=96561817 instance=ExtResource("23_u35jn")]
+[node name="PlayButton" parent="CanvasLayer/MainMenuContainer/ButtonContainer" unique_id=96561817 instance=ExtResource("23_u35jn")]
 layout_mode = 1
 text = "PLAY"
 
-[node name="ButtonContainer2" type="Control" parent="CanvasLayer/VBoxContainer" unique_id=1798531611]
+[node name="ButtonContainer2" type="Control" parent="CanvasLayer/MainMenuContainer" unique_id=1798531611]
 custom_minimum_size = Vector2(0, 24.09)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="OptionsButton" parent="CanvasLayer/VBoxContainer/ButtonContainer2" unique_id=37247752 instance=ExtResource("23_u35jn")]
+[node name="OptionsButton" parent="CanvasLayer/MainMenuContainer/ButtonContainer2" unique_id=37247752 instance=ExtResource("23_u35jn")]
 layout_mode = 1
 text = "OPTIONS"
 
-[node name="ButtonContainer3" type="Control" parent="CanvasLayer/VBoxContainer" unique_id=2065885621]
+[node name="ButtonContainer3" type="Control" parent="CanvasLayer/MainMenuContainer" unique_id=2065885621]
 custom_minimum_size = Vector2(0, 24.09)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="CreditsButton" parent="CanvasLayer/VBoxContainer/ButtonContainer3" unique_id=339282794 instance=ExtResource("23_u35jn")]
+[node name="CreditsButton" parent="CanvasLayer/MainMenuContainer/ButtonContainer3" unique_id=339282794 instance=ExtResource("23_u35jn")]
 layout_mode = 1
 text = "CREDITS"
 
-[node name="ButtonContainer4" type="Control" parent="CanvasLayer/VBoxContainer" unique_id=2131167544]
+[node name="ButtonContainer4" type="Control" parent="CanvasLayer/MainMenuContainer" unique_id=2131167544]
 custom_minimum_size = Vector2(0, 24.09)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="QuitButton" parent="CanvasLayer/VBoxContainer/ButtonContainer4" unique_id=139680170 instance=ExtResource("23_u35jn")]
+[node name="QuitButton" parent="CanvasLayer/MainMenuContainer/ButtonContainer4" unique_id=139680170 instance=ExtResource("23_u35jn")]
 layout_mode = 1
 text = "QUIT"
 
-[node name="CreditScreen" parent="CanvasLayer" unique_id=1372777105 instance=ExtResource("24_5uprm")]
-visible = false
+[node name="CreditMenuContainer" parent="CanvasLayer" unique_id=139848714 instance=ExtResource("24_37wcx")]
+unique_name_in_owner = true
 
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/ButtonContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/ButtonContainer2/OptionsButton" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/ButtonContainer3/CreditsButton" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/ButtonContainer4/QuitButton" to="." method="_on_quit_button_pressed"]
+[node name="CreditScreen" parent="CanvasLayer/CreditMenuContainer" unique_id=1372777105 instance=ExtResource("24_5uprm")]
+layout_mode = 2
+
+[node name="OptionMenuContainer" parent="CanvasLayer" unique_id=571528525 instance=ExtResource("24_37wcx")]
+unique_name_in_owner = true
+
+[node name="OptionControl" parent="CanvasLayer/OptionMenuContainer" unique_id=668183180 instance=ExtResource("25_qhwio")]
+layout_mode = 2
+
+[connection signal="pressed" from="CanvasLayer/MainMenuContainer/ButtonContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenuContainer/ButtonContainer2/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenuContainer/ButtonContainer3/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenuContainer/ButtonContainer4/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="close_clicked" from="CanvasLayer/CreditMenuContainer/CreditScreen" to="." method="_on_credit_screen_close_clicked"]
+[connection signal="close_clicked" from="CanvasLayer/OptionMenuContainer/OptionControl" to="." method="_on_option_control_close_clicked"]

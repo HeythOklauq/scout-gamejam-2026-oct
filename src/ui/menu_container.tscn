@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bnfccenms3w1l"]
+
+[ext_resource type="Script" uid="uid://xwbmox3qnboh" path="res://src/ui/menu_container.gd" id="1_wpa7t"]
+
+[sub_resource type="Animation" id="Animation_wpa7t"]
+resource_name = "Appear"
+length = 0.3
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(20, -0.15, 0, 0.1, 16.529636, 0, -0.13333334, -10.343312, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, true]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.15, 0, 0.15, 0, 1, -0.050000004, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7iug6"]
+_data = {
+&"Appear": SubResource("Animation_wpa7t")
+}
+
+[node name="MenuContainer" type="MarginContainer" unique_id=1355280604]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 40
+script = ExtResource("1_wpa7t")
+
+[node name="BackgroundPositionner" type="Control" parent="." unique_id=1215242445]
+layout_mode = 2
+
+[node name="BackgroundColorRect" type="ColorRect" parent="BackgroundPositionner" unique_id=700203755]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 760.0
+offset_bottom = 520.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=805310326]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_7iug6")
+
+[connection signal="item_rect_changed" from="." to="." method="_update_background"]
+[connection signal="resized" from="." to="." method="_update_background"]
+[connection signal="visibility_changed" from="." to="." method="_update_background"]

@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 class_name ShopScreenNode
 
 signal close_pressed()
@@ -13,6 +13,19 @@ func _ready() -> void:
 
 func initialize() -> void:
 	update_shop()
+
+func appear() -> void:
+	visible = true;
+	get_tree().paused = true
+	product_container.grab_focus()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _input(_event: InputEvent) -> void:
+	prints("ShopScreenNode _input")
+	if Input.is_action_just_pressed("Pause") and visible:
+		prints("hide da thing")
+		_on_close_button_pressed()
+		get_tree().root.get_viewport().set_input_as_handled()
 
 func update_shop() -> void:
 	for child in product_container.get_children():
@@ -33,6 +46,9 @@ func _on_product_upgrade() -> void:
 	refresh_shop()
 
 func _on_close_button_pressed() -> void:
+	get_tree().paused = false
+	visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	close_pressed.emit()
 
 func go_back() -> void:

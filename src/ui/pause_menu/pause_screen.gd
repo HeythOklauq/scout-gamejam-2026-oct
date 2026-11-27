@@ -2,6 +2,7 @@ extends Control
 class_name PauseScreenControl
 
 signal resume_game()
+signal go_to_main_menu()
 
 @onready var main_menu: Control = $MarginContainer/MainMenu
 @onready var option_control: OptionScreenNode = $MarginContainer/OptionControl
@@ -34,4 +35,4 @@ func _on_credit_screen_close_clicked() -> void:
 	credit_screen.visible = false
 
 func _on_quit_button_pressed() -> void:
-	get_tree().quit()
+	go_to_main_menu.emit()

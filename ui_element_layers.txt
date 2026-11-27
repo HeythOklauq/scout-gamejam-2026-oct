@@ -1,0 +1,7 @@
+Skybox 		- 1
+Level 		- 1
+HUD 		- 10
+Shop 		- 11
+Pause 		- 20
+Transition 	- 100
+Debug		- 1000

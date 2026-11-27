@@ -1,7 +1,18 @@
 extends Node
 class_name InteractableBodyComponent
 
+signal focus_entered(_self :InteractableBodyComponent)
+signal focus_left(_self :InteractableBodyComponent)
+signal interacted(_self :InteractableBodyComponent)
+
 const INTERACTIBLE_SHADER = preload("uid://cqas26bf4crwg")
+
+@export var focused := false;
+@export var disabled := false:
+	set(_disabled):
+		disabled = _disabled
+		if focused:
+			unselect()
 
 @export var body :PhysicsBody3D
 @export var mesh :MeshInstance3D:
@@ -26,13 +37,19 @@ func _ready() -> void:
 		body.set_collision_layer_value(3, true);
 
 func select() -> void:
-	prints("InteractableBodyComponent", name, "select")
+	if disabled:
+		return
+	
+	focused = true;
 	mesh.set_surface_override_material(materiel_index, INTERACTIBLE_SHADER)
+	focus_entered.emit(self)
 
 func unselect() -> void:
-	prints("InteractableBodyComponent", name, "unselect")
+	focused = false;
 	mesh.set_surface_override_material(materiel_index, default_mesh_shader)
+	focus_left.emit(self)
 
 func interact() -> bool:
-	prints("interact", body.name);
+	SfxManager.play_3d_sound(body.global_position, SfxManager.SOUND_TYPES.BUNT);
+	interacted.emit(self)
 	return true
