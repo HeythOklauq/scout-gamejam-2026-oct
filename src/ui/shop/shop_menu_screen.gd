@@ -21,9 +21,7 @@ func appear() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _input(_event: InputEvent) -> void:
-	prints("ShopScreenNode _input")
 	if Input.is_action_just_pressed("Pause") and visible:
-		prints("hide da thing")
 		_on_close_button_pressed()
 		get_tree().root.get_viewport().set_input_as_handled()
 
