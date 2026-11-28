@@ -75,6 +75,8 @@ func _clear_level() -> void:
 		_effect.queue_free()
 	
 	player = null
+	GameplayManager.player_node = null
+	GameplayManager.woody_node = null
 	_current_level.queue_free();
 	_current_level = null
 

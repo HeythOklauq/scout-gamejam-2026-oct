@@ -77,9 +77,8 @@ var pickup_locked := false:
 		pickup_locked = _pickup_locked
 		pickup_lock_changed.emit()
 
-
-var player_node :PlayerNode
-var woody_node :WoodyNode
+var player_node
+var woody_node
 
 #region COMBO
 @export var combo_duration := 0.8
