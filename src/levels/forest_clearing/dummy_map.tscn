@@ -582,7 +582,7 @@ drop_vector_strength = 1.0
 max_drop_vector_strength = 10.0
 
 [node name="WoodySpotLight" parent="WoodyPositionner" unique_id=158472872 instance=ExtResource("12_0ythe")]
-transform = Transform3D(0.6514881, -0.17909507, 0.48185232, 0.21997353, 0.80019087, 2.7449826e-08, -0.46461633, 0.1277237, 0.67565656, 0, 0, 0)
+transform = Transform3D(0.8282188, -0.0524, 0.0011815429, 0.05240004, 0.8273766, -0.03736969, 0.0011814833, 0.037369683, 0.829033, 0, 0, 0)
 
 [node name="DamageNumberNode" parent="WoodyPositionner" unique_id=1367388443 instance=ExtResource("16_1mim4")]
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1.0000004, 0, -2.9802322e-08, 0, 1, 0, 2.1533766, 0)

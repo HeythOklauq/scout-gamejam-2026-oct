@@ -17,7 +17,6 @@ func initialize() -> void:
 func appear() -> void:
 	visible = true;
 	get_tree().paused = true
-	product_container.grab_focus()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _input(_event: InputEvent) -> void:
