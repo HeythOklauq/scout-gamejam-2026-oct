@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://byjnctwplaart"]
+
+[ext_resource type="ArrayMesh" uid="uid://bclnwpt2fy3ad" path="res://assets/models/pillar_arm.obj" id="1_m7fki"]
+[ext_resource type="Script" uid="uid://ogke43lk8f6o" path="res://src/gameplay/woody/arm_node.gd" id="2_wai04"]
+
+[sub_resource type="Gradient" id="Gradient_nbjxx"]
+offsets = PackedFloat32Array(0.41474655, 0.640553, 0.7050691)
+colors = PackedColorArray(1, 1, 1, 1, 0.68307734, 0.6830774, 0.68307734, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dmo2b"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uwcqg"]
+height = 64
+noise = SubResource("FastNoiseLite_dmo2b")
+color_ramp = SubResource("Gradient_nbjxx")
+seamless = true
+seamless_blend_skirt = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1glew"]
+albedo_color = Color(0.21568628, 0.09019608, 0.17254902, 1)
+albedo_texture = SubResource("NoiseTexture2D_uwcqg")
+stencil_flags = 2
+
+[node name="DefaultArm" type="MeshInstance3D" unique_id=1074955004]
+mesh = ExtResource("1_m7fki")
+surface_material_override/0 = SubResource("StandardMaterial3D_1glew")
+script = ExtResource("2_wai04")

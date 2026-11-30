@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c7r30g50m2il6"]
 
-[ext_resource type="Script" uid="uid://lav7ttlk7h0f" path="res://src/levels/props/projectile_node.gd" id="1_uurcg"]
+[ext_resource type="Script" uid="uid://lav7ttlk7h0f" path="res://src/gameplay/woody/projectile_node.gd" id="1_uurcg"]
 [ext_resource type="PackedScene" uid="uid://dtdi0dbj3j5nl" path="res://src/gameplay/generic components/hittable_body_component.tscn" id="2_um5ad"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_um5ad"]

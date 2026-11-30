@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://drmhsiovv34hb" path="res://src/levels/props/telephone_pole.tscn" id="4_omdgd"]
 [ext_resource type="PackedScene" uid="uid://dt88nrplgi2dx" path="res://src/levels/props/pine_tree.tscn" id="4_ssmqr"]
 [ext_resource type="Texture2D" uid="uid://cvl8f4r3u0gtb" path="res://assets/graphics/treeline1.png" id="5_kl2ce"]
-[ext_resource type="PackedScene" uid="uid://cvd574a3vd0dc" path="res://src/levels/props/woody_node.tscn" id="5_vpstl"]
+[ext_resource type="PackedScene" uid="uid://cvd574a3vd0dc" path="res://src/gameplay/woody/woody_node.tscn" id="5_vpstl"]
 [ext_resource type="AudioStream" uid="uid://bh02sg8jcjh7l" path="res://assets/audio/ambiants/freesound_community-forest-wind-and-birds-6881.mp3" id="6_iuepn"]
 [ext_resource type="PackedScene" uid="uid://clxn7bc34tk50" path="res://src/levels/props/jizo_lantern.tscn" id="6_l7ur4"]
 [ext_resource type="PackedScene" uid="uid://byi5f6u54eg5m" path="res://src/levels/props/gate.tscn" id="6_n1oi6"]
@@ -561,7 +561,7 @@ process_material = SubResource("ParticleProcessMaterial_ep4rp")
 draw_pass_1 = SubResource("QuadMesh_rhs7m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=761825884]
-transform = Transform3D(1, 0, 0, 0, 0.9860077, 0.16669992, 0, -0.16669992, 0.9860077, -17.921944, 41.592552, 154.41487)
+transform = Transform3D(0.9989088, 0.010775518, -0.045445457, 7.4542955e-11, 0.97302216, 0.23071213, 0.046705477, -0.23046033, 0.9719603, -7.6156693, 41.59255, 136.08691)
 light_color = Color(0.63525116, 0.2775518, 0.48703212, 1)
 shadow_enabled = true
 sky_mode = 1

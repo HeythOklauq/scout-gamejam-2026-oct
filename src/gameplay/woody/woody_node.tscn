@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cvd574a3vd0dc"]
 
-[ext_resource type="Script" uid="uid://cfupfc1ml2v76" path="res://src/levels/props/woody_node.gd" id="1_43a5k"]
+[ext_resource type="Script" uid="uid://cfupfc1ml2v76" path="res://src/gameplay/woody/woody_node.gd" id="1_43a5k"]
 [ext_resource type="ArrayMesh" uid="uid://d4jbf6s5tdulc" path="res://assets/models/pillar.obj" id="1_hv1t7"]
 [ext_resource type="ArrayMesh" uid="uid://1ws1yh130w4s" path="res://assets/models/pillar_eyewrap.obj" id="3_1glew"]
-[ext_resource type="ArrayMesh" uid="uid://bclnwpt2fy3ad" path="res://assets/models/pillar_arm.obj" id="4_brs0k"]
 [ext_resource type="ArrayMesh" uid="uid://cnqoq6wcha3gu" path="res://assets/models/pillar_nose.obj" id="5_c3yqh"]
 [ext_resource type="ArrayMesh" uid="uid://b5n6hm4qxjkkg" path="res://assets/models/woody_phone.obj" id="5_f4r6e"]
 [ext_resource type="PackedScene" uid="uid://3t4r1b5j25iv" path="res://src/gameplay/generic components/interactable_body_component.tscn" id="6_6gsia"]
 [ext_resource type="PackedScene" uid="uid://cydn8rfyee3s" path="res://assets/models/ciggiebasic.blend" id="6_65piq"]
+[ext_resource type="PackedScene" uid="uid://byjnctwplaart" path="res://src/gameplay/woody/arm_node.tscn" id="7_3sk4i"]
 [ext_resource type="ArrayMesh" uid="uid://b2whrnylhfnnx" path="res://assets/models/shimenawa.obj" id="7_paawa"]
 [ext_resource type="Texture2D" uid="uid://7bx28j1qwm6y" path="res://assets/graphics/smokelet.png" id="7_tbbh2"]
 [ext_resource type="Texture2D" uid="uid://y10hh3j6kujo" path="res://assets/graphics/shide.png" id="8_4t0ym"]
@@ -15,14 +15,29 @@
 [ext_resource type="Texture2D" uid="uid://dmfk2fah7oc8o" path="res://assets/graphics/woody_leaf.png" id="9_8rms8"]
 [ext_resource type="PackedScene" uid="uid://d2crnbrbxg8ib" path="res://src/gameplay/generic components/pooled_prefabs_component.tscn" id="14_ek0gl"]
 [ext_resource type="PackedScene" uid="uid://dl1g3n0samtg3" path="res://src/levels/props/wood_chip_node.tscn" id="15_j7lv7"]
-[ext_resource type="PackedScene" uid="uid://c7r30g50m2il6" path="res://src/levels/props/projectile_node.tscn" id="15_v7up7"]
+[ext_resource type="PackedScene" uid="uid://c7r30g50m2il6" path="res://src/gameplay/woody/projectile_node.tscn" id="15_v7up7"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hv1t7"]
 height = 2.0002441
 radius = 0.21435547
 
+[sub_resource type="Gradient" id="Gradient_nbjxx"]
+offsets = PackedFloat32Array(0.41474655, 0.640553, 0.7050691)
+colors = PackedColorArray(1, 1, 1, 1, 0.68307734, 0.6830774, 0.68307734, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dmo2b"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uwcqg"]
+height = 64
+noise = SubResource("FastNoiseLite_dmo2b")
+color_ramp = SubResource("Gradient_nbjxx")
+seamless = true
+seamless_blend_skirt = 0.3
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1glew"]
-albedo_color = Color(0.36323008, 0.19939005, 0.12783873, 1)
+albedo_color = Color(0.21568628, 0.09019608, 0.17254902, 1)
+albedo_texture = SubResource("NoiseTexture2D_uwcqg")
 stencil_flags = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paawa"]
@@ -174,16 +189,13 @@ shape = SubResource("BoxShape3D_4t0ym")
 [node name="ArmAnchorA" type="Node3D" parent="PillarMesh" unique_id=1956475676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0439997, 0)
 
-[node name="Arm_A" type="MeshInstance3D" parent="PillarMesh/ArmAnchorA" unique_id=1253153726]
-mesh = ExtResource("4_brs0k")
-surface_material_override/0 = SubResource("StandardMaterial3D_1glew")
+[node name="DefaultArm" parent="PillarMesh/ArmAnchorA" unique_id=1074955004 instance=ExtResource("7_3sk4i")]
 
 [node name="ArmAnchorB" type="Node3D" parent="PillarMesh" unique_id=1684274092]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.1861546, 0)
 
-[node name="Arm_B" type="MeshInstance3D" parent="PillarMesh/ArmAnchorB" unique_id=902855933]
-mesh = ExtResource("4_brs0k")
-surface_material_override/0 = SubResource("StandardMaterial3D_1glew")
+[node name="DefaultArm" parent="PillarMesh/ArmAnchorB" unique_id=317154864 instance=ExtResource("7_3sk4i")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -0.14215493, 0)
 
 [node name="Shimenawa" type="MeshInstance3D" parent="PillarMesh" unique_id=2029896120]
 transform = Transform3D(0.9705654, 0.2408379, 0, -0.2408379, 0.9705654, 0, 0, 0, 1, 0, 1.3235123, 0)

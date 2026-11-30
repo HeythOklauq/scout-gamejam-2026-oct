@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://45jxr5obono6" path="res://src/levels/props/telephone_line_node.tscn" id="12_xwjem"]
 [ext_resource type="ArrayMesh" uid="uid://c2s5cbrimie73" path="res://assets/models/dummy house.obj" id="13_qump6"]
 [ext_resource type="PackedScene" uid="uid://c0prwfbs6d37f" path="res://src/levels/props/how_sign.tscn" id="14_q33aj"]
-[ext_resource type="PackedScene" uid="uid://cvd574a3vd0dc" path="res://src/levels/props/woody_node.tscn" id="16_lel6l"]
+[ext_resource type="PackedScene" uid="uid://cvd574a3vd0dc" path="res://src/gameplay/woody/woody_node.tscn" id="16_lel6l"]
 [ext_resource type="PackedScene" uid="uid://chfnp3824h6x4" path="res://src/levels/woody_spot_light.tscn" id="17_iqedv"]
 [ext_resource type="PackedScene" uid="uid://c0wl6okepf2df" path="res://src/levels/damage_number_node.tscn" id="18_kmnbg"]
 [ext_resource type="AudioStream" uid="uid://bh02sg8jcjh7l" path="res://assets/audio/ambiants/freesound_community-forest-wind-and-birds-6881.mp3" id="19_d47p4"]

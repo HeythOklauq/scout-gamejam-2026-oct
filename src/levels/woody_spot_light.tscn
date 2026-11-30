@@ -78,15 +78,14 @@ height = 10.0
 [node name="WoodySpotLight" type="Node3D" unique_id=158472872]
 
 [node name="SpotLightAnchor" type="Node3D" parent="." unique_id=1994923396]
-transform = Transform3D(0.7850432, -0.2158095, 0.58063203, 0.2650681, 0.9642297, 3.307704e-08, -0.5598627, 0.153907, 0.8141661, 0, 0, 0)
+transform = Transform3D(-0.62808466, 0.5917647, -0.50529605, 0.62734914, 0.76926357, 0.12110632, 0.46037233, -0.24093206, -0.8544057, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="SpotLightAnchor" unique_id=1476533886]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 15, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
 light_color = Color(0.10872426, 0.55039227, 0.7225864, 1)
-light_energy = 4.0
 shadow_enabled = true
 shadow_caster_mask = 4294443007
-spot_range = 17.073
+spot_range = 20.0
 spot_angle = 30.0
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=685090209]

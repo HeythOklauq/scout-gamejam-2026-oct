@@ -5,6 +5,8 @@ class_name WoodyNode
 @onready var projectiles_pooled_component: PoolPrefabComponent = %ProjectilesPooledComponent
 
 @onready var chip_spawn_point: Marker3D = $ChipSpawnPoint
+
+const PROJECTILE_NODE = preload("uid://c7r30g50m2il6")
 @onready var projectile_spawn_point: Marker3D = $ProjectileSpawnPoint
 
 var current_hp := 0.0
